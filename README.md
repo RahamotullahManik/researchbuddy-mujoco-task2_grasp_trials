@@ -4,20 +4,11 @@
 **Course / Lab:** ResearchBuddy AI / MRSL Robotics Research Lab  
 
 ## 1. Project Structure
-```text
-researchbuddy_tasks/
-├── task2/
-│   ├── gripper.xml        # MJCF vertical parallel-jaw gripper and 5 cm dynamic cube
-│   ├── grasp.py           # Trajectory execution, contact diagnostics, and hold evaluator
-│   └── experiment.py      # 20 reproducible trials (seed=42) and matplotlib visualization
-├── results/
-│   ├── grasp_trials.csv   # Full trial dataset (coordinates, heights, contact flags, success)
-│   ├── height_samples.csv # Time-series height traces for sample success and failure trials
-│   ├── height_vs_time.png # Vertical trajectory plot with 0.075 m lift threshold
-│   └── success_rate_comparison.png # Near-centre vs. off-centre success rate bar chart
-├── requirements.txt       # Frozen Python environment dependencies (MuJoCo 4.2.0)
-└── README.md
-```
+* **`task2/`**: Gripper XML model (`gripper.xml`), grasp controller (`grasp.py`), and 20-trial experiment script (`experiment.py`).
+* **`results/`**: Trial metrics (`grasp_trials.csv`), trajectory logs (`height_samples.csv`), and comparison plots (`height_vs_time.png`, `success_rate_comparison.png`).
+* **`MuJoCo _ grasp_test 2026-12-25 01-59-11.mp4`**: Screen recording demonstrating successful and failed grasp trials in the MuJoCo viewer.
+* **`requirements.txt` & `README.md`**: Environment dependencies and project documentation.
+
 
 ## 2. Environment Setup & Execution
 ```bash
