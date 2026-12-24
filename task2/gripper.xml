@@ -1,0 +1,42 @@
+<mujoco model="grasp_test">
+  <compiler angle="radian"/>
+  <option timestep=".002" gravity="0 0 -9.81"/>
+  <default>
+    <joint damping="3"/>
+    <geom friction="1 .005 .0001"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 1"/>
+    <geom name="floor" type="plane" size=".5 .5 .01"/>
+    <body name="cube" pos="0 0 .025">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box"
+            size=".025 .025 .025" mass=".04" rgba=".9 .5 .2 1"/>
+    </body>
+    <body name="carriage" pos="0 0 .15" gravcomp="1">
+      <joint name="lift" type="slide" axis="0 0 1"
+             range="-.08 .15" damping="25"/>
+      <geom type="box" size=".085 .035 .012" mass=".2"/>
+      <body name="left" pos="-.06 0 -.04" gravcomp="1">
+        <joint name="left_slide" type="slide" axis="1 0 0"
+               range="0 .04"/>
+        <geom name="left_pad" type="box" size=".01 .025 .025"
+              mass=".04" rgba=".2 .6 .8 1"/>
+      </body>
+      <body name="right" pos=".06 0 -.04" gravcomp="1">
+        <joint name="right_slide" type="slide" axis="-1 0 0"
+               range="0 .04"/>
+        <geom name="right_pad" type="box" size=".01 .025 .025"
+              mass=".04" rgba=".2 .6 .8 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="z" joint="lift" kp="500"
+              ctrlrange="-.08 .15"/>
+    <position name="l" joint="left_slide" kp="500"
+              ctrlrange="0 .04"/>
+    <position name="r" joint="right_slide" kp="500"
+              ctrlrange="0 .04"/>
+  </actuator>
+</mujoco>
